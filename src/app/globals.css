@@ -1,0 +1,532 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SOLAR NIGHT — design tokens
+   Midnight navy (the night sky), electric "panel" blue (from the logo) and a
+   sunrise gradient: gold → saffron → coral (the sun in the logo).
+   ========================================================================== */
+
+@theme {
+  /* Core palette */
+  --color-night: #05071a;
+  --color-night-2: #0a0f2c;
+  --color-night-3: #111940;
+  --color-cream: #f7f2e8;
+  --color-sun: #e8b65f;
+  --color-sun-light: #f6dfa4;
+  --color-saffron: #d99a4e;
+  --color-flare: #d4774a;
+  --color-volt: #3d6bff;
+  --color-sky: #8fb0ff;
+  --color-haze: #9ea7cc;
+
+  /* Legacy names used across components, mapped onto the new palette. */
+  --color-ink: #05071a;
+  --color-forest: #0a0f2c;
+  --color-forest-deep: #111940;
+  --color-gold: #e8b65f;
+  --color-gold-light: #f6dfa4;
+  --color-mist: #9ea7cc;
+  --color-white: #f7f2e8;
+  --color-navy: #05071a;
+  --color-ivory: #f7f2e8;
+  --color-amber: #e8b65f;
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-spin-slower: spin 120s linear infinite;
+  --animate-spin-reverse: spin-reverse 90s linear infinite;
+  --animate-scroll-dot: scroll-dot 2.4s var(--ease-in-out-quart) infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.2s var(--ease-expo) infinite;
+  --animate-shimmer: shimmer 6s linear infinite;
+
+  @keyframes spin-reverse {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+  @keyframes scroll-dot {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(300%);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: 200% center;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* -------------------------------------------------------------------- Base */
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-cream);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-night);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sun);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  img {
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+/* --------------------------------------------------------------- Utilities */
+
+@utility container-x {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @variant sm {
+    padding-inline: 2rem;
+  }
+  @variant lg {
+    padding-inline: 3rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 6rem;
+  @variant md {
+    padding-block: 8rem;
+  }
+  @variant lg {
+    padding-block: 10rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.6vw, 6.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+}
+
+@utility text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.6vw, 4.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+}
+
+@utility text-display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@utility text-lead {
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  font-weight: 300;
+}
+
+/* Italic serif accent filled with the moving sunrise gradient. */
+@utility accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  background-image: linear-gradient(100deg, #f6dfa4 0%, #e8b65f 30%, #d4914a 50%, #e8b65f 70%, #f6dfa4 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 12s linear infinite;
+}
+
+@utility text-sunrise {
+  background-image: linear-gradient(100deg, #f6dfa4 0%, #e8b65f 50%, #d4914a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-sunrise {
+  background-image: linear-gradient(100deg, #f8e3ad 0%, #ecc06c 40%, #d99a4e 100%);
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+@utility glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+
+/* ------------------------------------------------------------------- Lenis */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------- Custom cursor */
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none;
+}
+html.has-custom-cursor input,
+html.has-custom-cursor textarea {
+  cursor: text;
+}
+html.has-custom-cursor select {
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------- Film grain */
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------- Preloader */
+
+/* Fail-safe: if scripts never run, the loading screen still gets out of the way. */
+.preloader-failsafe {
+  animation: preloader-failsafe 0.6s ease 5s forwards;
+}
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ----------------------------------------------------------- Sun & rays */
+
+/* Rotating sun rays built from a repeating conic gradient. */
+.sun-rays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(232, 182, 95, 0.1) 0deg 2deg,
+    transparent 3deg 15deg
+  );
+  mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+}
+
+/* Animated conic border: wrap content in .ring-sun > .ring-sun-inner */
+.ring-sun {
+  position: relative;
+  isolation: isolate;
+}
+.ring-sun::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--ring-angle, 0deg),
+    rgba(61, 107, 255, 0.6),
+    #f6dfa4,
+    #d99a4e,
+    rgba(61, 107, 255, 0.6)
+  );
+  animation: ring-rotate 6s linear infinite;
+}
+@property --ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes ring-rotate {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+/* Perspective "solar panel" grid floor in the hero. */
+.panel-grid {
+  background-image:
+    linear-gradient(rgba(61, 107, 255, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 107, 255, 0.5) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: 50% 0;
+  animation: panel-grid 3.2s linear infinite;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
+}
+@keyframes panel-grid {
+  to {
+    background-position: 0 64px;
+  }
+}
+
+/* ------------------------------------------------- Portrait scan reveal */
+
+/*
+ * The photo's clip and the gold scan line share one CSS timeline, so the line
+ * always rides exactly on the edge of the reveal (JS-driven motion can lag
+ * during page load).
+ */
+.scan-photo {
+  clip-path: inset(100% 0 0 0);
+}
+.scan-photo.is-revealing {
+  animation: scan-clip 1.8s var(--ease-in-out-quart) 0.35s both;
+}
+@keyframes scan-clip {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.scan-line {
+  opacity: 0;
+}
+.scan-line.is-revealing {
+  animation: scan-move 1.8s var(--ease-in-out-quart) 0.35s both;
+}
+.scan-line.is-revealing > * {
+  animation: scan-fade 1.8s linear 0.35s both;
+}
+@keyframes scan-move {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+}
+@keyframes scan-fade {
+  0% {
+    opacity: 0;
+  }
+  8%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------- Portrait light sweep */
+
+/* A band of sunlight that passes across the hero portrait every few seconds. */
+.solar-glint {
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 236, 190, 0.38) 48%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 236, 190, 0.38) 52%, transparent 62%);
+  background-size: 250% 100%;
+  animation: solar-glint 7s var(--ease-in-out-quart) 2.6s infinite;
+  mix-blend-mode: soft-light;
+}
+@keyframes solar-glint {
+  0% {
+    background-position: 130% 0;
+  }
+  35%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+/* Twinkling stars */
+.stars {
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff8, transparent),
+    radial-gradient(1px 1px at 30% 70%, #fff6, transparent),
+    radial-gradient(1.5px 1.5px at 55% 15%, #fffa, transparent),
+    radial-gradient(1px 1px at 70% 55%, #fff7, transparent),
+    radial-gradient(1px 1px at 85% 30%, #fff9, transparent),
+    radial-gradient(1.5px 1.5px at 92% 80%, #fff6, transparent),
+    radial-gradient(1px 1px at 22% 88%, #fff5, transparent),
+    radial-gradient(1px 1px at 45% 45%, #fff6, transparent),
+    radial-gradient(1px 1px at 65% 90%, #fff5, transparent),
+    radial-gradient(1.2px 1.2px at 5% 60%, #fff8, transparent);
+  background-size: 420px 420px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+/* Primary button shine sweep */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-expo);
+}
+.shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* ----------------------------------------------------- Daylight section */
+
+/*
+ * Sections with `theme-light` switch to warm daylight: cream background,
+ * midnight text, and a deeper saffron accent that keeps contrast on light.
+ */
+.theme-light {
+  --color-ink: #fbf6ec;
+  --color-forest: #f3ecdd;
+  --color-forest-deep: #e9e0cc;
+  --color-white: #05071a;
+  --color-cream: #05071a;
+  --color-mist: #4b5275;
+  --color-haze: #4b5275;
+  --color-gold: #8a5a1c;
+  --color-sun: #8a5a1c;
+  --color-gold-light: #a06c28;
+  color: var(--color-white);
+}
+/* Dark island inside a daylight section (restores the night tokens). */
+.theme-dark {
+  --color-ink: #05071a;
+  --color-forest: #0a0f2c;
+  --color-forest-deep: #111940;
+  --color-white: #f7f2e8;
+  --color-cream: #f7f2e8;
+  --color-mist: #9ea7cc;
+  --color-haze: #9ea7cc;
+  --color-gold: #e8b65f;
+  --color-sun: #e8b65f;
+  --color-gold-light: #f6dfa4;
+  color: var(--color-cream);
+}
+
+.theme-light .accent,
+.theme-light .text-sunrise {
+  background-image: linear-gradient(100deg, #a8762e 0%, #8a5a1c 30%, #74481a 50%, #8a5a1c 70%, #a8762e 100%);
+  background-size: 200% auto;
+}
+
+/* --------------------------------------------------- Reduced motion & a11y */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
