@@ -1,5 +1,6 @@
 import { Reveal } from "./Reveal";
 import { WordReveal } from "./WordReveal";
+import { SunriseRule } from "./SunriseRule";
 import { cn } from "@/lib/content";
 
 type SectionHeadingProps = {
@@ -45,6 +46,7 @@ export function SectionHeading({
       <h2 id={id} className={cn("text-display-lg mt-8 max-w-5xl text-balance", center && "mx-auto")}>
         <WordReveal text={title} />
       </h2>
+      <SunriseRule align={align} />
       {intro ? (
         <Reveal delay={0.2}>
           <p className={cn("mt-7 max-w-2xl text-lg leading-relaxed", muted, center && "mx-auto")}>{intro}</p>

@@ -126,7 +126,7 @@ export function Contact() {
           intro="For partnerships, media, speaking invitations or a conversation about solar for your home, business or farm — reach out directly. Office hours: Monday to Saturday, 9 am – 5 pm."
         />
 
-        <div className="mt-20 grid gap-16 lg:mt-24 lg:grid-cols-12">
+        <div className="mt-14 grid gap-10 sm:mt-20 lg:mt-24 lg:grid-cols-12 lg:gap-16">
           {/* Channels */}
           <ul className="lg:col-span-5">
             {visibleChannels.map((c, i) => {
@@ -134,17 +134,17 @@ export function Contact() {
               const available = isFilled(c.href);
               const inner = (
                 <>
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sun/10 text-sun ring-1 ring-sun/25 transition-colors duration-500 group-hover:bg-sun group-hover:text-night"><Icon aria-hidden className="size-5" /></span>
-                  <span className="flex-1">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sun/10 sm:size-11 text-sun ring-1 ring-sun/25 transition-colors duration-500 group-hover:bg-sun group-hover:text-night"><Icon aria-hidden className="size-5" /></span>
+                  <span className="min-w-0 flex-1">
                     <span className="eyebrow block text-mist">{c.label}</span>
-                    <span className={cn("mt-1 block text-lg tracking-tight", !available && "text-white/35")}>
+                    <span className={cn("mt-1 block text-[15px] leading-snug tracking-tight break-words sm:text-lg", !available && "text-white/35")}>
                       {available ? c.value : "To be added"}
                     </span>
                   </span>
                   {available ? (
                     <ArrowUpRight
                       aria-hidden
-                      className="size-5 text-mist transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
+                      className="size-4 shrink-0 text-mist transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold sm:size-5"
                     />
                   ) : null}
                 </>
@@ -155,13 +155,13 @@ export function Contact() {
                     <a
                       href={c.href}
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="glass group relative flex items-center gap-5 overflow-hidden rounded-2xl px-5 py-5 transition-colors duration-500 hover:border-sun/40"
+                      className="glass group relative flex items-center gap-4 overflow-hidden rounded-2xl px-4 py-4 transition-colors duration-500 hover:border-sun/40 sm:gap-5 sm:px-5 sm:py-5"
                     >
                       {inner}
                       {c.external ? <span className="sr-only">(opens in a new tab)</span> : null}
                     </a>
                   ) : (
-                    <div className="glass flex items-center gap-5 rounded-2xl px-5 py-5">{inner}</div>
+                    <div className="glass flex items-center gap-4 rounded-2xl px-4 py-4 sm:gap-5 sm:px-5 sm:py-5">{inner}</div>
                   )}
                 </Reveal>
               );
@@ -170,9 +170,9 @@ export function Contact() {
 
           {/* Form */}
           <Reveal className="ring-sun self-start rounded-[2rem] lg:col-span-7 lg:col-start-6" delay={0.1}>
-            <div className="rounded-[2rem] bg-night p-6 sm:p-10">
-            <form noValidate onSubmit={onSubmit} className="space-y-8" aria-describedby="form-status">
-              <div className="grid gap-8 sm:grid-cols-2">
+            <div className="rounded-[2rem] bg-night p-5 sm:p-10">
+            <form noValidate onSubmit={onSubmit} className="space-y-6 sm:space-y-8" aria-describedby="form-status">
+              <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
                 <div className="relative">
                   <input
                     id="name"
@@ -206,7 +206,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="grid gap-8 sm:grid-cols-2">
+              <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
                 <div className="relative">
                   <input
                     id="phone"
@@ -261,12 +261,12 @@ export function Contact() {
                 <input id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />
               </div>
 
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-                <Magnetic>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <Magnetic className="w-full sm:w-auto">
                   <button
                     type="submit"
                     disabled={!canSubmit || status === "sending"}
-                    className="bg-sunrise shine inline-flex h-14 items-center gap-3 rounded-full px-8 text-sm font-semibold text-night shadow-[0_10px_40px_-10px_rgba(217,154,78,0.8)] transition-shadow duration-500 hover:shadow-[0_14px_50px_-6px_rgba(217,154,78,1)] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="bg-sunrise shine inline-flex h-14 w-full items-center justify-center gap-3 rounded-full px-8 sm:w-auto text-sm font-semibold text-night shadow-[0_10px_40px_-10px_rgba(217,154,78,0.8)] transition-shadow duration-500 hover:shadow-[0_14px_50px_-6px_rgba(217,154,78,1)] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {status === "sending" ? (
                       <Loader2 aria-hidden className="size-4 animate-spin" />

@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Sathish — Founder, Chairman &amp; Managing Director, Solar Veedu</title>
+  <meta name="description" content="Mr. Sathish is the Founder, Chairman and Managing Director of Solar Veedu, an MNRE-empanelled solar company headquartered in Madurai, Tamil Nadu, since 2016." />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Inter from Google Fonts (400 body, 600 headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ======================================================================
+       1. DESIGN TOKENS — "Midnight Pro"
+       ====================================================================== */
+    :root {
+      --bg: #0F172A;
+      --card: #1E293B;
+      --border: #334155;
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --heading: #F8FAFC;
+      --text: #CBD5E1;
+      --muted: #94A3B8;
+
+      --max-width: 1100px;
+      --radius: 14px;
+      --nav-height: 72px;
+
+      /* Animation timings (all within 0.3s – 0.7s) */
+      --t-fast: 0.3s;
+      --t-reveal: 0.7s;
+    }
+
+    /* ======================================================================
+       2. BASE / RESET
+       ====================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 16px);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      color: var(--heading);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5em;
+    }
+
+    p { margin: 0 0 1em; }
+    img { max-width: 100%; display: block; }
+    ul, ol { margin: 0; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+
+    ::selection { background: rgba(59, 130, 246, 0.35); color: var(--heading); }
+
+    /* Visible, consistent keyboard focus */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      z-index: 300;
+      background: var(--card);
+      color: var(--heading);
+      padding: 10px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0);
+      white-space: nowrap; border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ======================================================================
+       3. SECTION HEADERS — numbered "01 / About" with an extending rule
+       ====================================================================== */
+    .section { padding: 96px 0; position: relative; }
+
+    .section-head { margin-bottom: 48px; }
+
+    .section-index {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .section-index b { color: var(--heading); font-weight: 600; letter-spacing: 0.05em; }
+    .section-index::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .section-title {
+      font-size: clamp(1.875rem, 4.5vw, 2.75rem);
+      max-width: 720px;
+      margin: 0;
+    }
+    .section-title .soft { color: var(--muted); }
+
+    /* ======================================================================
+       4. BUTTONS
+       19px / 600 so white-on-accent meets WCAG AA (large text).
+       ====================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 12px 26px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      font: inherit;
+      font-size: 1.1875rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color var(--t-fast) ease,
+                  border-color var(--t-fast) ease,
+                  transform var(--t-fast) ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn svg { width: 18px; height: 18px; transition: transform var(--t-fast) ease; }
+    .btn:hover svg { transform: translateX(3px); }
+
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn-outline { background: transparent; color: var(--heading); border-color: var(--border); }
+    .btn-outline:hover { background: var(--card); border-color: var(--accent); }
+
+    /* ======================================================================
+       5. SCROLL PROGRESS BAR (thin accent line at the very top)
+       ====================================================================== */
+    .progress {
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 200;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* ======================================================================
+       6. NAVBAR — sticky; translucent + bottom border after 50px scroll
+       ====================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: var(--bg);
+      border-bottom: 1px solid transparent;
+      transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease;
+    }
+    .navbar.scrolled {
+      background: rgba(15, 23, 42, 0.82);
+      border-bottom-color: var(--border);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    /* Monogram logo */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--heading);
+      font-weight: 600;
+      font-size: 1.0625rem;
+    }
+    .logo-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--heading);
+      font-size: 1rem;
+      transition: border-color var(--t-fast) ease;
+    }
+    .logo:hover .logo-mark { border-color: var(--accent); }
+    .logo small { display: block; color: var(--muted); font-weight: 400; font-size: 0.75rem; line-height: 1.2; }
+    .logo-text { line-height: 1.25; }
+
+    .nav-toggle {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      padding: 0 11px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      background: var(--heading);
+      border-radius: 2px;
+      transition: transform var(--t-fast) ease, opacity var(--t-fast) ease;
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-menu {
+      position: absolute;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 20px 24px;
+      list-style: none;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-menu.open { display: flex; }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 0;
+      color: var(--text);
+      transition: color var(--t-fast) ease;
+    }
+    .nav-link .num { color: var(--muted); font-size: 0.75rem; }
+    /* Accent underline sliding in from left to right */
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--t-fast) ease;
+    }
+    .nav-link:hover,
+    .nav-link.active { color: var(--heading); }
+    .nav-link:hover::after,
+    .nav-link.active::after { transform: scaleX(1); }
+
+    /* ======================================================================
+       7. HERO — dot-grid backdrop, text left, "at a glance" panel right
+       ====================================================================== */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: calc(100vh - var(--nav-height));
+      min-height: calc(100svh - var(--nav-height));
+      padding: 56px 0 80px;
+      isolation: isolate;
+    }
+    /* Subtle dot grid that fades out toward the edges */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 30%, transparent 75%);
+    }
+    /* Very soft accent glow — the only decorative use of the accent */
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 8%;
+      right: -10%;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.10), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 8px;
+      margin-bottom: 28px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.6);
+      color: var(--text);
+      font-size: 0.875rem;
+    }
+    .hero-badge .pill {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--heading);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-kicker { color: var(--muted); font-size: 1.0625rem; margin-bottom: 6px; }
+
+    .hero-name {
+      font-size: clamp(2.75rem, 9vw, 5rem);
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      margin-bottom: 18px;
+    }
+
+    .hero-role {
+      color: var(--heading);
+      font-size: clamp(1.125rem, 3vw, 1.4rem);
+      font-weight: 400;
+      min-height: 2.6em;
+      margin-bottom: 18px;
+    }
+    .hero-role .prompt { color: var(--muted); margin-right: 6px; }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      margin-left: 3px;
+      vertical-align: -0.15em;
+      background: var(--accent);
+      animation: blink 0.7s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-intro {
+      max-width: 560px;
+      font-size: 1.125rem;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* "At a glance" panel */
+    .glance {
+      position: relative;
+      padding: 28px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(30, 41, 59, 0.7));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    .glance-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8125rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .glance-head span:last-child { letter-spacing: 0.02em; text-transform: none; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      list-style: none;
+    }
+    .stat { padding: 22px 0; }
+    .stat:nth-child(odd) { padding-right: 18px; border-right: 1px solid var(--border); }
+    .stat:nth-child(even) { padding-left: 22px; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .stat-value {
+      display: block;
+      color: var(--heading);
+      font-size: clamp(1.75rem, 5vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label { color: var(--muted); font-size: 0.875rem; }
+
+    .glance-foot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9375rem;
+    }
+    .glance-foot svg { flex: none; width: 18px; height: 18px; color: var(--accent); }
+
+    /* Scroll hint at the bottom of the hero */
+    .scroll-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .scroll-hint::after {
+      content: "";
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(var(--muted), transparent);
+    }
+
+    /* ======================================================================
+       8. ABOUT — portrait frame + text + signature principles
+       ====================================================================== */
+    .about-grid { display: grid; gap: 48px; align-items: start; }
+
+    /* Photo placeholder with an offset outline frame */
+    .photo-wrap { position: relative; max-width: 380px; width: 100%; margin: 0 auto; }
+    .photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 16px -16px -16px 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      z-index: 0;
+    }
+    .photo {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.08), transparent 55%),
+        var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-initial {
+      display: grid;
+      place-items: center;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--heading);
+      line-height: 1;
+    }
+    .photo-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      color: var(--heading);
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+    .photo-caption span { display: block; color: var(--muted); font-size: 0.8125rem; }
+
+    .about-lead {
+      color: var(--heading);
+      font-size: clamp(1.125rem, 2.4vw, 1.3rem);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .principles {
+      display: grid;
+      gap: 0;
+      margin-top: 32px;
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+    .principles li {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .principles .n { color: var(--muted); font-size: 0.8125rem; padding-top: 3px; }
+    .principles strong { display: block; color: var(--heading); font-weight: 600; }
+    .principles span.d { color: var(--muted); font-size: 0.9375rem; }
+
+    /* ======================================================================
+       9. CARDS — shared by Skills & Experience
+       Hover: lift 6px + accent border. A soft spotlight follows the cursor.
+       ====================================================================== */
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      overflow: hidden;
+      transition: transform var(--t-fast) ease, border-color var(--t-fast) ease;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--accent); }
+
+    /* Cursor spotlight (position set by JS via --mx / --my) */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(59, 130, 246, 0.09), transparent 65%);
+      opacity: 0;
+      transition: opacity var(--t-fast) ease;
+      pointer-events: none;
+    }
+    .card:hover::before { opacity: 1; }
+    .card > * { position: relative; }
+
+    /* ======================================================================
+       10. SKILLS
+       ====================================================================== */
+    .skills-grid { display: grid; gap: 18px; list-style: none; }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+    .skill-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--accent);
+    }
+    .skill-icon svg { width: 22px; height: 22px; }
+    .skill-num { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+
+    .skill-name { font-size: 1.1875rem; margin-bottom: 6px; }
+    .skill-desc { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+
+    /* ======================================================================
+       11. EXPERIENCE — timeline with a year column on desktop
+       ====================================================================== */
+    .timeline { position: relative; list-style: none; padding-left: 30px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(var(--border) 85%, transparent);
+    }
+
+    .timeline-item { position: relative; }
+    .timeline-item + .timeline-item { margin-top: 32px; }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--muted);
+    }
+    .timeline-item.current::before { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+
+    .tl-year {
+      display: block;
+      color: var(--heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .tl-year small { display: block; color: var(--muted); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; }
+
+    .exp-company { font-size: 1.25rem; margin-bottom: 4px; }
+    .exp-role {
+      display: inline-block;
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+    }
+
+    .exp-points { list-style: none; display: grid; gap: 10px; }
+    .exp-points li { position: relative; padding-left: 22px; }
+    .exp-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 10px;
+      height: 1px;
+      background: var(--muted);
+    }
+
+    /* ======================================================================
+       12. CONTACT
+       ====================================================================== */
+    .contact-panel {
+      position: relative;
+      padding: 32px 22px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background:
+        radial-gradient(600px circle at 0% 0%, rgba(59, 130, 246, 0.07), transparent 60%),
+        var(--card);
+      overflow: hidden;
+    }
+
+    .contact-grid { display: grid; gap: 40px; }
+
+    .contact-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .contact-lead { margin-bottom: 32px; max-width: 420px; }
+
+    .contact-list { list-style: none; display: grid; gap: 12px; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color var(--t-fast) ease;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .contact-icon svg { width: 18px; height: 18px; }
+    .contact-label { display: block; color: var(--muted); font-size: 0.8125rem; line-height: 1.3; }
+    /* Heading color for link text keeps AA contrast on dark surfaces */
+    .contact-value { color: var(--heading); word-break: break-word; }
+    .contact-value:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+    /* Form */
+    .contact-form {
+      display: grid;
+      gap: 18px;
+      padding: 26px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .contact-form h3 { font-size: 1.25rem; margin: 0; }
+    .form-row { display: grid; gap: 18px; }
+    .field { display: grid; gap: 6px; }
+    .field label { color: var(--heading); font-size: 0.9375rem; font-weight: 600; }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font: inherit;
+      color: var(--heading);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color var(--t-fast) ease;
+    }
+    .field textarea { min-height: 140px; resize: vertical; }
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--muted); opacity: 1; }
+    .field input:hover,
+    .field textarea:hover { border-color: var(--muted); }
+    .field input:focus-visible,
+    .field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+    .field input[aria-invalid="true"],
+    .field textarea[aria-invalid="true"] { border-color: #F87171; }
+    .field-error { color: #FCA5A5; font-size: 0.8125rem; min-height: 1.2em; }
+
+    .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+    .form-note { color: var(--muted); font-size: 0.8125rem; margin: 0; }
+    .form-status { color: var(--heading); font-size: 0.9375rem; margin: 0; min-height: 1.5em; }
+
+    /* ======================================================================
+       13. FOOTER
+       ====================================================================== */
+    .footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 0.875rem; }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .footer p { margin: 0; }
+    .to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      transition: color var(--t-fast) ease;
+    }
+    .to-top:hover { color: var(--heading); }
+    .to-top svg { width: 16px; height: 16px; transition: transform var(--t-fast) ease; }
+    .to-top:hover svg { transform: translateY(-3px); }
+
+    /* ======================================================================
+       14. SCROLL REVEAL — fade in + move up 30px (only when JS runs)
+       ====================================================================== */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity var(--t-reveal) ease-out, transform var(--t-reveal) ease-out;
+      transition-delay: var(--delay, 0s);
+    }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    /* After reveal ends JS adds .settled: hover becomes instant (0.3s) */
+    .js .card.reveal.settled {
+      transition: transform var(--t-fast) ease, border-color var(--t-fast) ease;
+      transition-delay: 0s;
+    }
+    .js .card.reveal.settled:hover { transform: translateY(-6px); }
+
+    /* ======================================================================
+       15. RESPONSIVE (mobile first)
+       ====================================================================== */
+    @media (min-width: 600px) {
+      .container { padding: 0 32px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr 1fr; }
+      .contact-panel { padding: 48px 40px; }
+      .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+
+    @media (min-width: 900px) {
+      .section { padding: 128px 0; }
+
+      .nav-toggle { display: none; }
+      .nav-menu {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        gap: 34px;
+        padding: 0;
+        background: none;
+        border: 0;
+      }
+
+      .hero-grid { grid-template-columns: 1.35fr 1fr; gap: 64px; }
+      .scroll-hint { display: flex; }
+
+      .about-grid { grid-template-columns: 0.9fr 1.2fr; gap: 80px; }
+      .photo-wrap { margin: 0; }
+
+      .skills-grid { grid-template-columns: repeat(3, 1fr); }
+      /* First card spans two columns for a bento-style rhythm */
+      .skills-grid > li:first-child { grid-column: span 2; }
+      .skills-grid > li:first-child .skill-desc { max-width: 420px; }
+
+      /* Timeline: year column on the left, cards on the right */
+      .timeline { padding-left: 0; }
+      .timeline::before { left: 200px; }
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 170px 1fr;
+        gap: 60px;
+      }
+      .timeline-item::before { left: 194px; top: 34px; }
+      .tl-year { text-align: right; padding-top: 26px; margin: 0; }
+
+      .contact-panel { padding: 64px; }
+      .contact-grid { grid-template-columns: 1fr 1.15fr; gap: 64px; }
+    }
+
+    /* ======================================================================
+       16. REDUCED MOTION — disable all animation and transitions
+       ====================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+      .card:hover,
+      .js .card.reveal.settled:hover,
+      .btn:active,
+      .btn:hover svg,
+      .to-top:hover svg { transform: none; }
+      .progress { display: none; }
+    }
+  </style>
+
+  <!-- Flag that JS is available before first paint (enables reveal styles) -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       NAVBAR
+       ===================================================================== -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Primary">
+      <a href="#home" class="logo" aria-label="Sathish, Solar Veedu — back to top">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span class="logo-text">Sathish<small>Solar Veedu</small></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button"
+              aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a class="nav-link" href="#about"><span class="num" aria-hidden="true">01</span>About</a></li>
+        <li><a class="nav-link" href="#skills"><span class="num" aria-hidden="true">02</span>Skills</a></li>
+        <li><a class="nav-link" href="#experience"><span class="num" aria-hidden="true">03</span>Experience</a></li>
+        <li><a class="nav-link" href="#contact"><span class="num" aria-hidden="true">04</span>Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===================================================================
+         HERO
+         =================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-name">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-badge reveal"><span class="pill">MNRE</span> Empanelled solar company · Madurai</p>
+          <p class="hero-kicker reveal">Hello, I'm</p>
+          <h1 class="hero-name reveal" id="hero-name">Mr. Sathish</h1>
+
+          <!-- Screen readers get the full role; typed text is visual only -->
+          <p class="hero-role reveal">
+            <span class="sr-only">Founder, Chairman &amp; Managing Director, Solar Veedu</span>
+            <span id="typed" aria-hidden="true"
+                  data-text="Founder, Chairman &amp; Managing Director, Solar Veedu"></span><span class="cursor" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero-intro reveal">
+            Since 2016 I've been building Solar Veedu into a complete solar partner for homes, businesses,
+            farms and public infrastructure across Tamil Nadu and Puducherry.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#about">
+              About me
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-outline" href="#contact">Contact me</a>
+          </div>
+        </div>
+
+        <!-- At-a-glance panel (figures published on solarveedu.com) -->
+        <aside class="glance reveal" aria-label="Solar Veedu at a glance">
+          <div class="glance-head"><span>At a glance</span><span>Solar Veedu</span></div>
+          <ul class="stats">
+            <li class="stat"><span class="stat-value">2016</span><span class="stat-label">Founded</span></li>
+            <li class="stat"><span class="stat-value">1000+</span><span class="stat-label">Solar projects</span></li>
+            <li class="stat"><span class="stat-value">400+</span><span class="stat-label">Happy customers</span></li>
+            <li class="stat"><span class="stat-value">20+</span><span class="stat-label">Service districts</span></li>
+          </ul>
+          <div class="glance-foot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Head office · Madurai, Tamil Nadu
+          </div>
+        </aside>
+      </div>
+
+      <span class="scroll-hint" aria-hidden="true">Scroll</span>
+    </section>
+
+    <!-- ===================================================================
+         01 · ABOUT
+         =================================================================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-index"><b>01</b> About</p>
+          <h2 class="section-title" id="about-title">Making clean energy <span class="soft">practical, affordable and local.</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- PHOTO PLACEHOLDER
+               To use a real photo, replace the .photo-initial span with:
+               <img src="public/images/company/md-portrait.png"
+                    alt="Mr. Sathish, Founder, Chairman and Managing Director of Solar Veedu" /> -->
+          <div class="photo-wrap reveal">
+            <figure class="photo" role="img" aria-label="Photo placeholder for Mr. Sathish">
+              <span class="photo-initial" aria-hidden="true">S</span>
+              <figcaption class="photo-caption" aria-hidden="true">
+                Mr. Sathish
+                <span>Founder, Chairman &amp; MD · Solar Veedu</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="reveal">
+            <p class="about-lead">
+              Trained in Electrical Engineering and Business Management, I founded Solar Veedu in 2016 and have
+              guided its renewable energy operations ever since.
+            </p>
+            <p>
+              Under my leadership the company has grown across residential, commercial, agricultural and public
+              infrastructure projects — handling everything from consultation and engineering to installation and
+              after-sales support. Next, we're expanding into energy storage, solar infrastructure and electric mobility.
+            </p>
+
+            <ul class="principles" aria-label="Guiding principles">
+              <li><span class="n">01</span><div><strong>Customer satisfaction</strong><span class="d">Clear guidance from first enquiry to completion.</span></div></li>
+              <li><span class="n">02</span><div><strong>Technical quality</strong><span class="d">Trusted components, high engineering and safety standards.</span></div></li>
+              <li><span class="n">03</span><div><strong>Transparency</strong><span class="d">Honest pricing, subsidy guidance and documentation.</span></div></li>
+              <li><span class="n">04</span><div><strong>Continuous innovation</strong><span class="d">Growing with the sector into storage and e-mobility.</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 · SKILLS
+         =================================================================== -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-index"><b>02</b> Skills</p>
+          <h2 class="section-title" id="skills-title">Expertise across the <span class="soft">full solar lifecycle.</span></h2>
+        </div>
+
+        <ul class="skills-grid">
+          <li class="card reveal">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+              </span>
+              <span class="skill-num" aria-hidden="true">01</span>
+            </div>
+            <h3 class="skill-name">Renewable Energy</h3>
+            <p class="skill-desc">Clean, affordable solar for homes, businesses, farms and institutions — helping communities cut electricity costs and gain energy independence.</p>
+          </li>
+
+          <li class="card reveal">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16l2 10H2L4 4z"/><path d="M3 9h18M9 4l-1 10M15 4l1 10M12 14v6M8 20h8"/></svg>
+              </span>
+              <span class="skill-num" aria-hidden="true">02</span>
+            </div>
+            <h3 class="skill-name">Solar EPC</h3>
+            <p class="skill-desc">Engineering, procurement, installation and commissioning.</p>
+          </li>
+
+          <li class="card reveal">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M10 9l-2 3h4l-2 3"/></svg>
+              </span>
+              <span class="skill-num" aria-hidden="true">03</span>
+            </div>
+            <h3 class="skill-name">Energy Storage</h3>
+            <p class="skill-desc">Hybrid and off-grid systems for power on demand.</p>
+          </li>
+
+          <li class="card reveal">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 22V6a3 3 0 0 1 3-3h5"/><path d="M14 3h6l-1 3h-4l-1-3zM5 22h6"/></svg>
+              </span>
+              <span class="skill-num" aria-hidden="true">04</span>
+            </div>
+            <h3 class="skill-name">Infrastructure</h3>
+            <p class="skill-desc">Street lights, high-mast lighting and public installations.</p>
+          </li>
+
+          <li class="card reveal">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 12l2 2 4-4M9 18h6"/></svg>
+              </span>
+              <span class="skill-num" aria-hidden="true">05</span>
+            </div>
+            <h3 class="skill-name">Project Development</h3>
+            <p class="skill-desc">Energy analysis, site assessment and right-sized design.</p>
+          </li>
+
+          <li class="card reveal">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg>
+              </span>
+              <span class="skill-num" aria-hidden="true">06</span>
+            </div>
+            <h3 class="skill-name">Operations &amp; Maintenance</h3>
+            <p class="skill-desc">Preventive and corrective care for long-term performance.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 · EXPERIENCE (newest first)
+         =================================================================== -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-index"><b>03</b> Experience</p>
+          <h2 class="section-title" id="experience-title">A decade of building <span class="soft">from the ground up.</span></h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item current">
+            <span class="tl-year reveal">Today<small>Tamil Nadu &amp; Puducherry</small></span>
+            <article class="card reveal">
+              <h3 class="exp-company">Solar Veedu</h3>
+              <span class="exp-role">Founder, Chairman &amp; Managing Director</span>
+              <ul class="exp-points">
+                <li>Leads an MNRE-empanelled solar company with 1000+ solar projects delivered.</li>
+                <li>Serves 400+ happy customers across 20+ districts.</li>
+                <li>Driving expansion into energy storage, solar infrastructure and electric mobility.</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <span class="tl-year reveal">2016 – Present<small>Growth &amp; expansion</small></span>
+            <article class="card reveal">
+              <h3 class="exp-company">Solar Veedu</h3>
+              <span class="exp-role">Managing Director</span>
+              <ul class="exp-points">
+                <li>Expanded into residential, commercial, agricultural and public infrastructure segments.</li>
+                <li>Built a full project lifecycle: consultation, site inspection, design, subsidy and finance guidance.</li>
+                <li>Brought installation, net-meter documentation and after-sales support under one roof.</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <span class="tl-year reveal">2016<small>Madurai</small></span>
+            <article class="card reveal">
+              <h3 class="exp-company">Solar Veedu</h3>
+              <span class="exp-role">Founder</span>
+              <ul class="exp-points">
+                <li>Founded Solar Veedu with its head office in Madurai, Tamil Nadu.</li>
+                <li>Set the company's focus on customer satisfaction, technical quality and transparency.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04 · CONTACT
+         =================================================================== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-index"><b>04</b> Contact</p>
+        </div>
+
+        <div class="contact-panel reveal">
+          <div class="contact-grid">
+            <div>
+              <h2 class="contact-title" id="contact-title">Let's build a brighter tomorrow.</h2>
+              <p class="contact-lead">
+                For partnerships, media enquiries or solar projects, reach out directly or send a message.
+              </p>
+
+              <ul class="contact-list">
+                <li class="contact-item">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+                  </span>
+                  <div>
+                    <span class="contact-label">Email</span>
+                    <a class="contact-value" href="mailto:info@solarveedu.com">info@solarveedu.com</a>
+                  </div>
+                </li>
+                <li class="contact-item">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                  </span>
+                  <div>
+                    <span class="contact-label">Phone</span>
+                    <a class="contact-value" href="tel:+919087977003">+91 90879 77003</a>
+                  </div>
+                </li>
+                <!-- LINKEDIN: no profile URL provided yet.
+                     Add the URL to href and remove the `hidden` attribute to show it. -->
+                <li class="contact-item" hidden>
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>
+                  </span>
+                  <div>
+                    <span class="contact-label">LinkedIn</span>
+                    <a class="contact-value" href="" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+                  </div>
+                </li>
+                <li class="contact-item">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+                  </span>
+                  <div>
+                    <span class="contact-label">Website</span>
+                    <a class="contact-value" href="https://solarveedu.com/" target="_blank" rel="noopener noreferrer">solarveedu.com</a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Contact form: with no backend, it opens the visitor's email
+                 app with the message pre-filled (see script). -->
+            <form class="contact-form" id="contactForm" novalidate aria-labelledby="form-title">
+              <h3 id="form-title">Send a message</h3>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+                  <span class="field-error" id="name-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+                  <span class="field-error" id="email-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+                <span class="field-error" id="message-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-foot">
+                <button class="btn btn-primary" type="submit">
+                  Send message
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <p class="form-note">Opens your email app with the message ready.</p>
+              </div>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Sathish · Solar Veedu. All rights reserved.</p>
+      <a class="to-top" href="#home">
+        Back to top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /** True when the visitor has asked the OS for reduced motion. */
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ------------------------------------------------------------------
+         Footer year
+         ------------------------------------------------------------------ */
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      /* ------------------------------------------------------------------
+         Navbar state (translucent after 50px) + scroll progress bar
+         ------------------------------------------------------------------ */
+      var navbar = document.getElementById("navbar");
+      var progress = document.getElementById("progress");
+      var ticking = false;
+
+      function onScroll() {
+        var y = window.scrollY;
+        navbar.classList.toggle("scrolled", y > 50);
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+        ticking = false;
+      }
+      onScroll();
+      window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+      }, { passive: true });
+
+      /* ------------------------------------------------------------------
+         Mobile menu (hamburger)
+         ------------------------------------------------------------------ */
+      var toggle = document.getElementById("navToggle");
+      var menu = document.getElementById("navMenu");
+
+      function setMenu(open) {
+        menu.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+      toggle.addEventListener("click", function () {
+        setMenu(toggle.getAttribute("aria-expanded") !== "true");
+      });
+      menu.addEventListener("click", function (e) {
+        if (e.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); toggle.focus(); }
+      });
+      document.addEventListener("click", function (e) {
+        if (!navbar.contains(e.target)) setMenu(false);
+      });
+
+      /* ------------------------------------------------------------------
+         Active nav link for the section in view
+         ------------------------------------------------------------------ */
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));
+      if ("IntersectionObserver" in window) {
+        var sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(function (link) {
+              var on = link.getAttribute("href") === "#" + entry.target.id;
+              link.classList.toggle("active", on);
+              if (on) link.setAttribute("aria-current", "true");
+              else link.removeAttribute("aria-current");
+            });
+          });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+        ["home", "about", "skills", "experience", "contact"].forEach(function (id) {
+          sectionObserver.observe(document.getElementById(id));
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Scroll reveal — fade in + up, 0.12s stagger between cards
+         ------------------------------------------------------------------ */
+      var revealEls = document.querySelectorAll(".reveal");
+
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealEls.forEach(function (el) { el.classList.add("visible", "settled"); });
+      } else {
+        // Stagger cards within each group
+        document.querySelectorAll(".skills-grid, .timeline").forEach(function (group) {
+          group.querySelectorAll(".card.reveal").forEach(function (card, i) {
+            card.style.setProperty("--delay", (i * 0.12).toFixed(2) + "s");
+          });
+        });
+        // Stagger the hero lines too, for a composed entrance
+        document.querySelectorAll(".hero .reveal").forEach(function (el, i) {
+          el.style.setProperty("--delay", (i * 0.12).toFixed(2) + "s");
+        });
+
+        var revealObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            el.classList.add("visible");
+            obs.unobserve(el);
+            el.addEventListener("transitionend", function settle(ev) {
+              if (ev.target !== el || ev.propertyName !== "opacity") return;
+              el.classList.add("settled");
+              el.removeEventListener("transitionend", settle);
+            });
+          });
+        }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+      }
+
+      /* ------------------------------------------------------------------
+         Card spotlight — soft accent glow that follows the cursor
+         (mouse/trackpad only; skipped for reduced motion)
+         ------------------------------------------------------------------ */
+      if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".card").forEach(function (card) {
+          card.addEventListener("pointermove", function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+            card.style.setProperty("--my", (e.clientY - r.top) + "px");
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Hero typing effect (role line only)
+         ------------------------------------------------------------------ */
+      var typed = document.getElementById("typed");
+      var fullText = typed.getAttribute("data-text");
+
+      if (reduceMotion) {
+        typed.textContent = fullText;
+      } else {
+        var index = 0;
+        setTimeout(function typeNext() {
+          typed.textContent = fullText.slice(0, ++index);
+          if (index < fullText.length) setTimeout(typeNext, 50);
+        }, 450);
+      }
+
+      /* ------------------------------------------------------------------
+         Contact form — validation + mailto fallback
+         ------------------------------------------------------------------ */
+      var form = document.getElementById("contactForm");
+      var statusEl = document.getElementById("formStatus");
+      var CONTACT_EMAIL = "info@solarveedu.com";
+
+      function setError(input, message) {
+        document.getElementById(input.id + "-error").textContent = message;
+        input.setAttribute("aria-invalid", message ? "true" : "false");
+      }
+
+      function validate() {
+        var name = form.elements.name;
+        var email = form.elements.email;
+        var message = form.elements.message;
+
+        setError(name, name.value.trim() ? "" : "Please enter your name.");
+        if (!email.value.trim()) setError(email, "Please enter your email.");
+        else if (!email.validity.valid) setError(email, "Please enter a valid email address.");
+        else setError(email, "");
+        setError(message, message.value.trim() ? "" : "Please write a message.");
+
+        return [name, email, message].filter(function (el) {
+          return el.getAttribute("aria-invalid") === "true";
+        })[0] || null;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var invalid = validate();
+        if (invalid) { statusEl.textContent = ""; invalid.focus(); return; }
+
+        var name = form.elements.name.value.trim();
+        var email = form.elements.email.value.trim();
+        var subject = "Website enquiry from " + name;
+        var body = form.elements.message.value.trim() + "\n\n— " + name + " (" + email + ")";
+
+        window.location.href = "mailto:" + CONTACT_EMAIL +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(body);
+
+        statusEl.textContent = "Opening your email app… If nothing happens, email " + CONTACT_EMAIL + " directly.";
+        form.reset();
+      });
+
+      form.addEventListener("input", function (e) {
+        if (e.target.getAttribute("aria-invalid") === "true") setError(e.target, "");
+      });
+    })();
+  </script>
+</body>
+</html>

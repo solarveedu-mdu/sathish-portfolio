@@ -99,20 +99,20 @@ export function Navbar() {
             <a
               href="#home"
               onClick={go("#home")}
-              className="group relative z-10 flex items-center gap-3"
+              className="group relative z-10 flex min-w-0 items-center gap-2.5 sm:gap-3"
               aria-label={`${profile.displayName}, ${profile.company} — back to top`}
             >
               <Logo
                 priority
                 className={cn(
                   "transition-all duration-700 ease-[var(--ease-expo)] group-hover:-rotate-2",
-                  scrolled || open ? "h-11" : "h-12",
+                  scrolled || open ? "h-10 sm:h-11" : "h-10 sm:h-12",
                 )}
               />
               <span aria-hidden className="hidden h-8 w-px bg-white/15 sm:block" />
-              <span className="block leading-tight">
-                <span className="block text-[15px] font-semibold tracking-[-0.02em] text-cream">{profile.displayName}</span>
-                <span className="block font-mono text-[9.5px] tracking-[0.22em] text-sun/80 uppercase">
+              <span className="block min-w-0 leading-tight">
+                <span className="block truncate text-[14px] font-semibold tracking-[-0.02em] text-cream sm:text-[15px]">{profile.displayName}</span>
+                <span className="block font-mono text-[9px] tracking-[0.14em] whitespace-nowrap text-sun/80 uppercase sm:text-[9.5px] sm:tracking-[0.22em]">
                   Founder · {profile.company}
                 </span>
               </span>

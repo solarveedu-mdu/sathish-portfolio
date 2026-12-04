@@ -9,7 +9,6 @@ import { cn, shouldShow, visibleItems } from "@/lib/content";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import { SectionHeading } from "./ui/SectionHeading";
 import { Reveal } from "./ui/Reveal";
-import { SpotlightCard } from "./ui/SpotlightCard";
 
 const AUTO_ADVANCE_MS = 8000;
 
@@ -43,28 +42,36 @@ export function Philosophy() {
         />
 
         {principles.length ? (
-          <ol className="mt-20 grid gap-5 md:grid-cols-2 lg:mt-24">
+          /* Editorial list: one row per principle. Hover sweeps a gold wash
+             across the row, lights the number and spins the sun. */
+          <ol className="mt-16 border-t border-white/10 lg:mt-20">
             {principles.map((p, i) => (
-              <Reveal as="li" key={i} delay={(i % 2) * 0.12} y={60}>
-                <SpotlightCard className={cn("h-full p-8 sm:p-10", (i === 0 || i === 3) && "md:min-h-[19rem]")}>
-                  <div className="flex h-full flex-col justify-between gap-12">
-                    <div className="flex items-start justify-between">
-                      <span className="font-display text-outline text-7xl leading-none font-semibold text-sun/50 transition-colors duration-700 group-hover/spot:text-sun sm:text-8xl">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span
-                        aria-hidden
-                        className="flex size-11 items-center justify-center rounded-full border border-white/10 text-sun transition-transform duration-[1.2s] ease-[var(--ease-expo)] group-hover/spot:rotate-180"
-                      >
-                        ✺
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="font-display text-2xl font-medium tracking-tight">{p.title}</h3>
-                      {shouldShow(p.text) ? <p className="mt-3 max-w-md leading-relaxed text-haze">{p.text}</p> : null}
-                    </div>
+              <Reveal as="li" key={i} delay={i * 0.08} y={40}>
+                <div className="group/row relative overflow-hidden border-b border-white/10">
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-[linear-gradient(90deg,rgba(232,182,95,0.14),rgba(232,182,95,0.04)_55%,transparent)] transition-transform duration-700 ease-[var(--ease-expo)] group-hover/row:scale-x-100"
+                  />
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] origin-top scale-y-0 bg-sun transition-transform duration-500 ease-[var(--ease-expo)] group-hover/row:scale-y-100"
+                  />
+                  <div className="relative grid items-center gap-3 py-8 sm:py-10 md:grid-cols-[7.5rem_1fr_1.25fr_auto] md:gap-10 md:px-5">
+                    <span className="font-display text-outline text-6xl leading-none font-semibold text-sun/45 transition-colors duration-500 group-hover/row:text-sun sm:text-7xl">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="font-display text-2xl font-medium tracking-tight transition-transform duration-500 ease-[var(--ease-expo)] group-hover/row:translate-x-2 sm:text-3xl">
+                      {p.title}
+                    </h3>
+                    {shouldShow(p.text) ? <p className="max-w-md leading-relaxed text-haze">{p.text}</p> : <span />}
+                    <span
+                      aria-hidden
+                      className="hidden size-12 items-center justify-center rounded-full border border-white/10 text-sun transition-all duration-700 ease-[var(--ease-expo)] group-hover/row:rotate-180 group-hover/row:border-sun group-hover/row:bg-sun group-hover/row:text-night md:flex"
+                    >
+                      ✺
+                    </span>
                   </div>
-                </SpotlightCard>
+                </div>
               </Reveal>
             ))}
           </ol>

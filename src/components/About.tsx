@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Compass, Handshake, Sprout } from "lucide-react";
 import { about, profile, company } from "@/data/portfolio";
-import { EASE, EASE_IN_OUT, VIEWPORT } from "@/lib/animations";
+import { EASE, VIEWPORT } from "@/lib/animations";
 import { shouldShow, visibleItems } from "@/lib/content";
 import { SectionHeading } from "./ui/SectionHeading";
 import { Reveal } from "./ui/Reveal";
@@ -16,7 +16,7 @@ const BADGE_TEXT = `${profile.company} · Founder · Chairman · MD · `;
 export function About() {
   const imageWrap = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: imageWrap, offset: ["start end", "end start"] });
-  const imageY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
   const badgeRotate = useTransform(scrollYProgress, [0, 1], [0, 220]);
 
   const pillars = [
@@ -44,31 +44,86 @@ export function About() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div ref={imageWrap} className="relative mx-auto max-w-[26rem] lg:max-w-none">
+                {/* Soft warm light behind the shape */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -inset-[8%] bg-[radial-gradient(ellipse_at_55%_40%,rgba(232,182,95,0.16),transparent_62%)] blur-2xl"
+                />
+
+                {/* "Polaroid Stack" portrait: the photo as a cream-framed
+                    print, tilted slightly, on two cards that fan out behind it.
+                    Scroll-in: the stack drops in and the back cards fan open.
+                    Hover: the print straightens and lifts; the cards fan wider. */}
                 <motion.div
-                  className="ring-sun relative aspect-[4/5] rounded-[2rem]"
-                  initial={{ clipPath: "inset(100% 0% 0% 0% round 32px)" }}
-                  whileInView={{ clipPath: "inset(-2% -2% -2% -2% round 32px)" }}
+                  className="relative mx-auto aspect-[4/5] w-[88%]"
+                  initial="hidden"
+                  whileInView="show"
+                  whileHover="hover"
                   viewport={VIEWPORT}
-                  transition={{ duration: 1.4, ease: EASE_IN_OUT }}
                 >
-                  <div className="relative h-full overflow-hidden rounded-[2rem] bg-cream">
-                    <motion.div style={{ y: imageY }} className="absolute inset-x-0 -inset-y-[7%]">
-                      <SmartImage
-                        src={profile.aboutPortrait.src}
-                        alt={profile.aboutPortrait.alt}
-                        fill
-                        sizes="(min-width: 1024px) 38vw, 26rem"
-                        className="object-cover object-[50%_22%]"
-                      />
-                    </motion.div>
-                    <div aria-hidden className="absolute inset-0 bg-[linear-gradient(200deg,transparent_55%,rgba(5,7,26,0.75))]" />
-                  </div>
+                  {/* Back card — warm gold glass */}
+                  <motion.div
+                    aria-hidden
+                    className="absolute inset-0 rounded-[1.75rem] border border-sun/30 bg-[linear-gradient(150deg,rgba(246,223,164,0.28),rgba(217,154,78,0.10)_55%,rgba(10,15,44,0.4))] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]"
+                    variants={{
+                      hidden: { rotate: 0, x: 0, opacity: 0 },
+                      show: { rotate: 7, x: 18, opacity: 1 },
+                      hover: { rotate: 10, x: 30, opacity: 1 },
+                    }}
+                    transition={{ duration: 1.1, ease: EASE, delay: 0.35 }}
+                  />
+                  {/* Middle card — night glass with a fine dot grid */}
+                  <motion.div
+                    aria-hidden
+                    className="absolute inset-0 rounded-[1.75rem] border border-white/10 bg-night-3 bg-[radial-gradient(rgba(246,223,164,0.18)_1px,transparent_1px)] [background-size:14px_14px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]"
+                    variants={{
+                      hidden: { rotate: 0, x: 0, opacity: 0 },
+                      show: { rotate: -6, x: -16, opacity: 1 },
+                      hover: { rotate: -9, x: -28, opacity: 1 },
+                    }}
+                    transition={{ duration: 1.1, ease: EASE, delay: 0.25 }}
+                  />
+
+                  {/* Front: the polaroid print */}
+                  <motion.figure
+                    className="absolute inset-0 m-0 rounded-[1.75rem] bg-cream p-3 pb-[4.5rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.95)] sm:p-3.5 sm:pb-20"
+                    variants={{
+                      hidden: { rotate: 0, y: 60, opacity: 0 },
+                      show: { rotate: -2, y: 0, opacity: 1 },
+                      hover: { rotate: 0, y: -8, opacity: 1 },
+                    }}
+                    transition={{ duration: 1.1, ease: EASE }}
+                  >
+                    <div className="relative h-full overflow-hidden rounded-[1.15rem] bg-night-3">
+                      <motion.div style={{ y: imageY }} className="absolute inset-x-0 -inset-y-[6%]">
+                        <SmartImage
+                          src={profile.aboutPortrait.src}
+                          alt={profile.aboutPortrait.alt}
+                          fill
+                          sizes="(min-width: 1024px) 34vw, 24rem"
+                          className="object-cover object-[50%_20%]"
+                        />
+                      </motion.div>
+                      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,transparent_55%,rgba(10,15,44,0.35)_100%)]" />
+                    </div>
+                    {/* Caption strip, written like a signed print */}
+                    <figcaption className="absolute inset-x-0 bottom-0 flex h-[4.5rem] items-center justify-between px-5 sm:h-20 sm:px-6">
+                      <span className="font-serif text-2xl leading-none text-night italic sm:text-[1.75rem]">
+                        {profile.displayName}
+                      </span>
+                      <span className="text-right font-mono text-[10px] leading-snug tracking-[0.16em] text-night/60 uppercase">
+                        {company.name}
+                        <br />
+                        Est. 2016
+                      </span>
+                    </figcaption>
+                  </motion.figure>
                 </motion.div>
 
-                {/* Rotating circular badge */}
+                {/* Rotating circular badge — stamped on the polaroid's top corner */}
                 <motion.div
                   aria-hidden
-                  className="absolute -right-4 -bottom-10 size-32 sm:-right-8 sm:size-40"
+                  className="absolute -top-8 -right-2 z-10 size-28 sm:-top-10 sm:-right-4 sm:size-36"
                   initial={{ scale: 0, opacity: 0 }}
                   whileInView={{ scale: 1, opacity: 1 }}
                   viewport={VIEWPORT}

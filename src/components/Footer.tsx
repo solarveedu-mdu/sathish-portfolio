@@ -51,7 +51,7 @@ export function Footer() {
                       e.preventDefault();
                       scrollTo(n.href);
                     }}
-                    className="group inline-flex items-center gap-2 text-cream/80 transition-colors hover:text-sun"
+                    className="group inline-flex items-center gap-0 text-cream/80 transition-all duration-500 hover:gap-2 hover:text-sun"
                   >
                     <span aria-hidden className="h-px w-0 bg-sun transition-all duration-500 group-hover:w-4" />
                     {n.label}
